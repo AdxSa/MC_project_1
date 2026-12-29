@@ -37,7 +37,7 @@ def estimate_control_variate(discounted_payoffs, control_variate_values, expecte
     if c is None:
         # Estimate the optimal coefficient c
         cov_matrix = np.cov(discounted_payoffs, control_variate_values)
-        c = -cov_matrix[0, 1] / cov_matrix[1, 1]
+        c = -cov_matrix[0, 1] / cov_matrix[1, 1] if cov_matrix[1, 1] > 0 else 0.0
     
     # Adjust the payoffs using the control variate
     adjusted_payoffs = discounted_payoffs + c * (control_variate_values - expected_control_variate)
@@ -164,7 +164,7 @@ def generate_optimal_stratum_allocation(pilot_payoffs, pilot_stratum_counts, tot
     to_allocate = total_N - np.sum(optimal_allocation_int)
     if to_allocate > 0:
         # Distribute by the largest fractional parts to ensure the sum equals total_N
-        order = np.argsort(optimal_allocation - optimal_allocation_int, ascending=False)
+        order = np.argsort(optimal_allocation_int - optimal_allocation)
         optimal_allocation_int[order[:to_allocate]] += 1
 
     return list(optimal_allocation_int)

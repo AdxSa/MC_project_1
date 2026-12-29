@@ -18,7 +18,7 @@ MODEL_PARAMS = {
 
 # Simulation and benchmark experiment settings
 EXPERIMENT_CONFIG = {
-    "master_seed": 42,
+    "master_seed": 42, # Random seed for reproducibility for use of np.random.default_rng(seed=master_seed)
     "default_N": 10_000, # number of simulations for each experiment
     "sample_sizes": [1_000, 5_000, 10_000, 50_000], # number of simulations for each experiment
     "n_values": [1, 10, 50, 100], # number of time steps for each experiment
