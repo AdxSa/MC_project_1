@@ -167,7 +167,7 @@ def generate_optimal_stratum_allocation(pilot_payoffs, pilot_stratum_counts, tot
         order = np.argsort(optimal_allocation_int - optimal_allocation)
         optimal_allocation_int[order[:to_allocate]] += 1
 
-    return list(optimal_allocation_int)
+    return optimal_allocation_int.tolist()
 
 if __name__ == "__main__":
     # Example usage
