@@ -17,7 +17,6 @@ Implemented estimators:
 ├── main.py                      # CLI entry point (AI-assisted)
 ├── requirements.txt             # Python dependencies
 ├── Monte_Carlo_project1.pdf     # Final project report
-├── test.ipynb                   # Initial exploratory prototype
 ├── simulation_run/
 │   ├── __init__.py
 │   ├── config.py                # Model & benchmark configurations (AI-assisted)
